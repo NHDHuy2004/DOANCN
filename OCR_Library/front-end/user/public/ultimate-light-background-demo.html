@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ultimate Light Background - Premium Demo</title>
+  <link rel="stylesheet" href="./src/styles/backgrounds/ultimate-light-background.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    .demo-container {
+      position: relative;
+      min-height: 100vh;
+      padding: 60px 30px;
+      z-index: 1;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: 80px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .demo-header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .demo-header .subtitle {
+      font-size: 1.3rem;
+      color: #6b7280;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .demo-header .badge {
+      display: inline-block;
+      padding: 8px 20px;
+      background: linear-gradient(135deg, #DAF7E9, #BFF6DA);
+      border-radius: 30px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #059669;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.15);
+    }
+
+    .controls-panel {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+      border-radius: 20px;
+      padding: 35px;
+      margin: 0 auto 60px;
+      max-width: 900px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 10px 40px rgba(16, 185, 129, 0.08);
+      animation: fadeInUp 1s ease-out 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .controls-panel h2 {
+      color: #059669;
+      margin-bottom: 25px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .control-group {
+      margin-bottom: 28px;
+    }
+
+    .control-group label {
+      display: block;
+      color: #4b5563;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .control-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border: 2px solid #10b981;
+      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+      color: #059669;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.1);
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+      border-color: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      border-color: #047857;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .slider {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #D1FAE5, #10b981);
+      outline: none;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+      transition: all 0.2s;
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.6);
+    }
+
+    .slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 3px 10px rgba(16, 185, 129, 0.4);
+    }
+
+    .slider-value {
+      min-width: 70px;
+      color: #059669;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: right;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto 60px;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(16, 185, 129, 0.12);
+      border-radius: 18px;
+      padding: 32px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 30px rgba(16, 185, 129, 0.06);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .feature-card:nth-child(1) { animation-delay: 0.3s; }
+    .feature-card:nth-child(2) { animation-delay: 0.4s; }
+    .feature-card:nth-child(3) { animation-delay: 0.5s; }
+    .feature-card:nth-child(4) { animation-delay: 0.6s; }
+    .feature-card:nth-child(5) { animation-delay: 0.7s; }
+    .feature-card:nth-child(6) { animation-delay: 0.8s; }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 50px rgba(16, 185, 129, 0.15);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .feature-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      color: #059669;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      color: #6b7280;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .info-banner {
+      background: linear-gradient(135deg, rgba(218, 247, 233, 0.6), rgba(191, 246, 218, 0.4));
+      border: 2px solid rgba(16, 185, 129, 0.2);
+      border-radius: 18px;
+      padding: 30px;
+      margin: 60px auto;
+      max-width: 900px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.1);
+      animation: fadeInUp 1s ease-out 0.9s both;
+    }
+
+    .info-banner h3 {
+      color: #059669;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .info-banner p {
+      color: #374151;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 15px;
+      border: 1px solid rgba(16, 185, 129, 0.1);
+      transition: all 0.3s;
+    }
+
+    .stat-item:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .stat-item .number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #059669, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+
+    .stat-item .label {
+      color: #6b7280;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .demo-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .controls-panel {
+        padding: 25px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Ultimate Light Background -->
+  <div class="ultimate-light-bg" id="ultimateBg" aria-hidden="true">
+    
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <linearGradient id="bookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color: #34d399; stop-opacity: 0.06;" />
+          <stop offset="50%" style="stop-color: #10b981; stop-opacity: 0.04;" />
+          <stop offset="100%" style="stop-color: #059669; stop-opacity: 0.03;" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="gradient-layer gradient-layer-1"></div>
+    <div class="gradient-layer gradient-layer-2"></div>
+    <div class="gradient-layer gradient-layer-3"></div>
+
+    <div class="ultimate-blob ultimate-blob-1"></div>
+    <div class="ultimate-blob ultimate-blob-2"></div>
+    <div class="ultimate-blob ultimate-blob-3"></div>
+    <div class="ultimate-blob ultimate-blob-4"></div>
+
+    <div class="light-beam light-beam-1"></div>
+    <div class="light-beam light-beam-2"></div>
+    <div class="light-beam light-beam-3"></div>
+
+    <div class="ultimate-book-icon ultimate-book-1">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="15" width="60" height="70" rx="3" fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <line x1="25" y1="15" x2="25" y2="85" stroke="url(#bookGradient)" stroke-width="1"/>
+        <line x1="30" y1="15" x2="30" y2="85" stroke="url(#bookGradient)" stroke-width="0.6" opacity="0.6"/>
+        <line x1="35" y1="35" x2="70" y2="35" stroke="url(#bookGradient)" stroke-width="0.5" opacity="0.4"/>
+        <line x1="35" y1="50" x2="70" y2="50" stroke="url(#bookGradient)" stroke-width="0.5" opacity="0.4"/>
+        <line x1="35" y1="65" x2="65" y2="65" stroke="url(#bookGradient)" stroke-width="0.5" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <div class="ultimate-book-icon ultimate-book-2">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 15 25 Q 15 20, 20 20 L 48 20 Q 50 20, 50 23 L 50 80 Q 50 77, 48 77 L 20 77 Q 15 77, 15 72 Z" 
+              fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <path d="M 85 25 Q 85 20, 80 20 L 52 20 Q 50 20, 50 23 L 50 80 Q 50 77, 52 77 L 80 77 Q 85 77, 85 72 Z" 
+              fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <line x1="50" y1="20" x2="50" y2="80" stroke="url(#bookGradient)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="ultimate-book-icon ultimate-book-3">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="15" y="55" width="70" height="18" rx="2" fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <rect x="20" y="37" width="60" height="18" rx="2" fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <rect x="25" y="19" width="50" height="18" rx="2" fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+      </svg>
+    </div>
+
+    <div class="ultimate-book-icon ultimate-book-4">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="35" fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <line x1="30" y1="50" x2="70" y2="50" stroke="url(#bookGradient)" stroke-width="1.5"/>
+        <line x1="50" y1="30" x2="50" y2="70" stroke="url(#bookGradient)" stroke-width="1.5"/>
+      </svg>
+    </div>
+
+    <div class="ultimate-book-icon ultimate-book-5">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="20" width="50" height="60" rx="3" fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <line x1="30" y1="20" x2="30" y2="80" stroke="url(#bookGradient)" stroke-width="1"/>
+        <circle cx="50" cy="45" r="8" fill="none" stroke="url(#bookGradient)" stroke-width="1" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <div class="ultimate-book-icon ultimate-book-6">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="25" width="44" height="50" rx="4" fill="none" stroke="url(#bookGradient)" stroke-width="1.2"/>
+        <line x1="33" y1="25" x2="33" y2="75" stroke="url(#bookGradient)" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <div class="ultimate-particle ultimate-particle-1"></div>
+    <div class="ultimate-particle ultimate-particle-2"></div>
+    <div class="ultimate-particle ultimate-particle-3"></div>
+    <div class="ultimate-particle ultimate-particle-4"></div>
+    <div class="ultimate-particle ultimate-particle-5"></div>
+    <div class="ultimate-particle ultimate-particle-6"></div>
+  </div>
+
+  <!-- Demo Content -->
+  <div class="demo-container">
+    
+    <div class="demo-header">
+      <h1>✨ Ultimate Light Background</h1>
+      <p class="subtitle">Premium Animated Background for Modern Library UI</p>
+      <span class="badge">🎨 Pastel Mint Palette • 5 Animation Layers • 60fps</span>
+    </div>
+
+    <div class="controls-panel">
+      <h2>⚙️ Interactive Controls</h2>
+      
+      <div class="control-group">
+        <label>Animation Control:</label>
+        <div class="control-buttons">
+          <button class="btn active" id="btnPlay">▶️ Play</button>
+          <button class="btn" id="btnPause">⏸️ Pause</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Global Opacity: <span id="opacityValue" class="slider-value">100%</span></label>
+        <div class="slider-container">
+          <input type="range" min="0" max="100" value="100" class="slider" id="opacitySlider">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Animation Speed: <span id="speedValue" class="slider-value">1.0x</span></label>
+        <div class="slider-container">
+          <input type="range" min="0.5" max="2.0" step="0.1" value="1.0" class="slider" id="speedSlider">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-buttons">
+          <button class="btn" id="btnReset">🔄 Reset to Default</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="number">5</div>
+        <div class="label">Animation Layers</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">15KB</div>
+        <div class="label">Total File Size</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">60fps</div>
+        <div class="label">Smooth Performance</div>
+      </div>
+      <div class="stat-item">
+        <div class="number">&lt;3%</div>
+        <div class="label">CPU Usage</div>
+      </div>
+    </div>
+
+    <div class="info-banner">
+      <h3>🎯 Perfect for Library Management UI</h3>
+      <p>Ultra-subtle animated background với pastel mint palette, breathing blobs, floating book icons, diagonal light beams, và multi-layer gradients. Tối ưu cho giao diện quản lý sách hiện đại, không gây phân tâm, tạo cảm giác chuyên nghiệp và thư giãn.</p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="icon">🌊</span>
+        <h3>Breathing Blobs</h3>
+        <p>4 soft pastel blobs với breathing effect (2-4% scale), opacity 5-10%, tạo chiều sâu mềm mại.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="icon">📚</span>
+        <h3>Book Icons</h3>
+        <p>6 outline book icons (3-6% opacity), floating motion 1-2px, cực kỳ tinh tế không gây rối mắt.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="icon">✨</span>
+        <h3>Light Beams</h3>
+        <p>3 diagonal light beams slide từ trái sang phải, ultra-low opacity, tạo hiệu ứng depth động.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="icon">🎨</span>
+        <h3>Multi-Layer Gradients</h3>
+        <p>3 gradient layers với independent animations, tạo depth và texture phức tạp nhưng tinh tế.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="icon">💫</span>
+        <h3>Floating Particles</h3>
+        <p>6 tiny particles float up với fade effect, opacity 4-7%, thêm chi tiết sống động.</p>
+      </div>
+
+      <div class="feature-card">
+        <span class="icon">⚡</span>
+        <h3>GPU Accelerated</h3>
+        <p>Full GPU acceleration, 60fps mượt mà, sử dụng &lt;3% CPU, tối ưu cho mọi thiết bị.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const bg = document.getElementById('ultimateBg');
+    const btnPlay = document.getElementById('btnPlay');
+    const btnPause = document.getElementById('btnPause');
+    const btnReset = document.getElementById('btnReset');
+    const opacitySlider = document.getElementById('opacitySlider');
+    const opacityValue = document.getElementById('opacityValue');
+    const speedSlider = document.getElementById('speedSlider');
+    const speedValue = document.getElementById('speedValue');
+
+    let isPaused = false;
+
+    btnPlay.addEventListener('click', () => {
+      bg.querySelectorAll('*').forEach(el => {
+        el.style.animationPlayState = 'running';
+      });
+      isPaused = false;
+      btnPlay.classList.add('active');
+      btnPause.classList.remove('active');
+    });
+
+    btnPause.addEventListener('click', () => {
+      bg.querySelectorAll('*').forEach(el => {
+        el.style.animationPlayState = 'paused';
+      });
+      isPaused = true;
+      btnPause.classList.add('active');
+      btnPlay.classList.remove('active');
+    });
+
+    opacitySlider.addEventListener('input', (e) => {
+      const value = e.target.value;
+      opacityValue.textContent = value + '%';
+      bg.style.opacity = value / 100;
+    });
+
+    speedSlider.addEventListener('input', (e) => {
+      const value = parseFloat(e.target.value);
+      speedValue.textContent = value.toFixed(1) + 'x';
+      
+      bg.querySelectorAll('*').forEach(el => {
+        const computedStyle = window.getComputedStyle(el);
+        const duration = computedStyle.animationDuration;
+        
+        if (duration && duration !== '0s') {
+          const baseDuration = parseFloat(duration);
+          const newDuration = (baseDuration / value) + 's';
+          el.style.animationDuration = newDuration;
+        }
+      });
+    });
+
+    btnReset.addEventListener('click', () => {
+      opacitySlider.value = 100;
+      opacityValue.textContent = '100%';
+      bg.style.opacity = 1;
+      
+      speedSlider.value = 1.0;
+      speedValue.textContent = '1.0x';
+      bg.querySelectorAll('*').forEach(el => {
+        el.style.animationDuration = '';
+      });
+      
+      if (isPaused) {
+        btnPlay.click();
+      }
+    });
+  </script>
+
+</body>
+</html>

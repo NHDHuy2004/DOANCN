@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Status Demo - Interactive Preview</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 24px;
+      padding: 3rem;
+      max-width: 800px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #1F2937;
+    }
+
+    .subtitle {
+      color: #6B7280;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .demo-section {
+      background: #F9FAFB;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #6B7280;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .status-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.75rem 1.25rem;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+      background: #E5E7EB;
+      color: #6B7280;
+      border-color: #D1D5DB;
+    }
+
+    .status-btn i {
+      font-size: 1.125rem;
+      transition: all 0.2s ease;
+    }
+
+    .status-btn:not(.active):hover {
+      background: #D1D5DB;
+      border-color: #9CA3AF;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .status-btn.active:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .status-btn.active.reading {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: white;
+      border-color: #3b82f6;
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+      animation: statusActivate 0.3s ease;
+    }
+
+    .status-btn.active.read {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border-color: #10b981;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+      animation: statusActivate 0.3s ease;
+    }
+
+    .status-btn.active.want {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: white;
+      border-color: #f59e0b;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+      animation: statusActivate 0.3s ease;
+    }
+
+    @keyframes statusActivate {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes iconPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .status-btn.active i {
+      animation: iconPulse 0.5s ease;
+    }
+
+    .toast {
+      position: fixed;
+      top: 2rem;
+      right: 2rem;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateX(400px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .toast.success { border-left: 4px solid #10b981; }
+    .toast.info { border-left: 4px solid #3b82f6; }
+    .toast.error { border-left: 4px solid #ef4444; }
+
+    .log {
+      background: #1F2937;
+      color: #E5E7EB;
+      padding: 1rem;
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 1rem;
+    }
+
+    .log-entry {
+      margin-bottom: 0.5rem;
+      padding: 0.25rem;
+    }
+
+    .log-entry.success { color: #10b981; }
+    .log-entry.info { color: #3b82f6; }
+    .log-entry.api { color: #f59e0b; }
+
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-clear {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-clear:hover {
+      background: #dc2626;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: #6B7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .reading { color: #3b82f6; }
+    .read { color: #10b981; }
+    .want { color: #f59e0b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Reading Status Demo</h1>
+    <p class="subtitle">Interactive preview của Reading Status Component</p>
+
+    <div class="demo-section">
+      <p class="section-label">Trạng thái đọc</p>
+      <div class="status-buttons">
+        <button class="status-btn active reading" data-status="reading">
+          <i class="fas fa-book-open"></i>
+          Đang đọc
+        </button>
+        <button class="status-btn" data-status="read">
+          <i class="fas fa-check-circle"></i>
+          Đã đọc
+        </button>
+        <button class="status-btn" data-status="want">
+          <i class="fas fa-bookmark"></i>
+          Muốn đọc
+        </button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-value reading" id="stat-reading">0</div>
+        <div class="stat-label">Đang đọc</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value read" id="stat-read">0</div>
+        <div class="stat-label">Đã đọc</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value want" id="stat-want">0</div>
+        <div class="stat-label">Muốn đọc</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-clear" onclick="clearLog()">
+        <i class="fas fa-trash"></i> Clear Log
+      </button>
+    </div>
+
+    <div class="log" id="log">
+      <div class="log-entry info">🎬 Demo started. Click buttons to test!</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span id="toast-icon"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+    let currentStatus = 'reading';
+    let clickCount = { reading: 0, read: 0, want: 0 };
+
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const msg = document.getElementById('toast-message');
+
+      const icons = {
+        success: '✅',
+        info: 'ℹ️',
+        error: '❌'
+      };
+
+      icon.textContent = icons[type] || 'ℹ️';
+      msg.textContent = message;
+      toast.className = `toast ${type}`;
+      
+      setTimeout(() => toast.classList.add('show'), 10);
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function addLog(message, type = 'info') {
+      const log = document.getElementById('log');
+      const entry = document.createElement('div');
+      entry.className = `log-entry ${type}`;
+      const timestamp = new Date().toLocaleTimeString();
+      entry.textContent = `[${timestamp}] ${message}`;
+      log.appendChild(entry);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function clearLog() {
+      document.getElementById('log').innerHTML = '<div class="log-entry info">🎬 Log cleared!</div>';
+    }
+
+    function updateStats() {
+      document.getElementById('stat-reading').textContent = clickCount.reading;
+      document.getElementById('stat-read').textContent = clickCount.read;
+      document.getElementById('stat-want').textContent = clickCount.want;
+    }
+
+    document.querySelectorAll('.status-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const newStatus = this.dataset.status;
+        
+        addLog(`🖱️ User clicked: "${this.textContent.trim()}"`, 'info');
+
+        // Nếu click vào button đã active
+        if (newStatus === currentStatus) {
+          const messages = {
+            reading: 'ℹ️ Sách đang trong trạng thái "Đang đọc"',
+            read: 'ℹ️ Bạn đã đánh dấu trước đó',
+            want: 'ℹ️ Đã đặt trước đó'
+          };
+          showToast(messages[newStatus], 'info');
+          addLog(`⚠️ No change - already in ${newStatus} state`, 'info');
+          return;
+        }
+
+        // Cập nhật UI
+        document.querySelectorAll('.status-btn').forEach(b => {
+          b.classList.remove('active', 'reading', 'read', 'want');
+        });
+        this.classList.add('active', newStatus);
+
+        // Update counter
+        clickCount[newStatus]++;
+        updateStats();
+
+        // Show toast
+        const toastMessages = {
+          reading: '📖 Đã chuyển về trạng thái đang đọc',
+          read: '✅ Đã đánh dấu là đã đọc!',
+          want: '🔖 Đã thêm vào danh sách muốn đọc!'
+        };
+        showToast(toastMessages[newStatus], 'success');
+
+        // Simulate API call
+        addLog(`🔄 Optimistic update: ${currentStatus} → ${newStatus}`, 'success');
+        addLog(`📡 API call: PUT /reading-status/book123 { status: '${newStatus}' }`, 'api');
+        
+        setTimeout(() => {
+          addLog(`✅ API response: { success: true, status: '${newStatus}' }`, 'success');
+        }, 500);
+
+        currentStatus = newStatus;
+      });
+    });
+
+    // Initialize stats
+    updateStats();
+  </script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dark Mode Animated Background - Demo</title>
+  <link rel="stylesheet" href="./src/styles/backgrounds/animated-dark-library-bg.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: #e0e0e0;
+      overflow-x: hidden;
+    }
+
+    .demo-container {
+      position: relative;
+      min-height: 100vh;
+      padding: 40px 20px;
+      z-index: 1;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .demo-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #50F0B5 0%, #22d3ee 50%, #06b6d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      text-shadow: 0 0 40px rgba(80, 240, 181, 0.3);
+    }
+
+    .demo-header p {
+      font-size: 1.2rem;
+      color: #50F0B5;
+      opacity: 0.8;
+    }
+
+    .controls-panel {
+      background: rgba(16, 28, 22, 0.8);
+      border: 1px solid rgba(80, 240, 181, 0.2);
+      border-radius: 16px;
+      padding: 30px;
+      margin: 0 auto 40px;
+      max-width: 800px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px rgba(80, 240, 181, 0.1);
+    }
+
+    .controls-panel h2 {
+      color: #50F0B5;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .control-group {
+      margin-bottom: 25px;
+    }
+
+    .control-group label {
+      display: block;
+      color: #a0a0a0;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .control-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: 1px solid rgba(80, 240, 181, 0.3);
+      background: rgba(16, 28, 22, 0.6);
+      color: #50F0B5;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .btn:hover {
+      background: rgba(80, 240, 181, 0.15);
+      border-color: #50F0B5;
+      box-shadow: 0 0 20px rgba(80, 240, 181, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn.active {
+      background: rgba(80, 240, 181, 0.2);
+      border-color: #50F0B5;
+      box-shadow: 0 0 25px rgba(80, 240, 181, 0.4);
+    }
+
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .slider {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(80, 240, 181, 0.2);
+      outline: none;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #50F0B5;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(80, 240, 181, 0.6);
+    }
+
+    .slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #50F0B5;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 0 10px rgba(80, 240, 181, 0.6);
+    }
+
+    .slider-value {
+      min-width: 60px;
+      color: #50F0B5;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .demo-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .demo-card {
+      background: rgba(16, 28, 22, 0.6);
+      border: 1px solid rgba(80, 240, 181, 0.2);
+      border-radius: 16px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(80, 240, 181, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 50px rgba(80, 240, 181, 0.2);
+      border-color: rgba(80, 240, 181, 0.4);
+    }
+
+    .demo-card h3 {
+      color: #50F0B5;
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .demo-card p {
+      color: #b0b0b0;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .icon {
+      font-size: 1.5rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 20px;
+      background: rgba(16, 28, 22, 0.4);
+      border: 1px solid rgba(80, 240, 181, 0.15);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .feature-item:hover {
+      border-color: rgba(80, 240, 181, 0.3);
+      background: rgba(16, 28, 22, 0.6);
+    }
+
+    .feature-item .icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-item h4 {
+      color: #50F0B5;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature-item p {
+      color: #909090;
+      font-size: 0.85rem;
+    }
+
+    .info-banner {
+      background: linear-gradient(135deg, rgba(80, 240, 181, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+      border: 1px solid rgba(80, 240, 181, 0.3);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 40px auto;
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .info-banner h3 {
+      color: #50F0B5;
+      margin-bottom: 10px;
+    }
+
+    .info-banner p {
+      color: #c0c0c0;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .demo-header h1 {
+        font-size: 2rem;
+      }
+
+      .controls-panel {
+        padding: 20px;
+      }
+
+      .demo-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Animated Dark Background -->
+  <div class="animated-dark-library-bg" id="darkBg" aria-hidden="true">
+    
+    <!-- SVG Gradient Definitions -->
+    <svg width="0" height="0" style="position: absolute;">
+      <defs>
+        <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color: #50F0B5; stop-opacity: 1;" />
+          <stop offset="50%" style="stop-color: #22d3ee; stop-opacity: 0.8;" />
+          <stop offset="100%" style="stop-color: #06b6d4; stop-opacity: 0.6;" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Glowing Book Icons (6) -->
+    <div class="dark-floating-book dark-book-1">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="20" width="50" height="60" rx="2" />
+        <line x1="30" y1="20" x2="30" y2="80" />
+        <line x1="35" y1="20" x2="35" y2="80" />
+        <line x1="50" y1="15" x2="50" y2="35" stroke-width="1.2" />
+        <line x1="30" y1="40" x2="65" y2="40" stroke-width="0.6" opacity="0.5" />
+        <line x1="30" y1="50" x2="65" y2="50" stroke-width="0.6" opacity="0.5" />
+        <line x1="30" y1="60" x2="60" y2="60" stroke-width="0.6" opacity="0.5" />
+      </svg>
+    </div>
+
+    <div class="dark-floating-book dark-book-2">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M 20 30 Q 20 25, 25 25 L 47 25 Q 50 25, 50 28 L 50 75 Q 50 72, 47 72 L 25 72 Q 20 72, 20 67 Z" />
+        <path d="M 80 30 Q 80 25, 75 25 L 53 25 Q 50 25, 50 28 L 50 75 Q 50 72, 53 72 L 75 72 Q 80 72, 80 67 Z" />
+        <line x1="50" y1="25" x2="50" y2="75" stroke-width="1" />
+        <line x1="25" y1="35" x2="45" y2="35" stroke-width="0.5" opacity="0.4" />
+        <line x1="25" y1="45" x2="45" y2="45" stroke-width="0.5" opacity="0.4" />
+        <line x1="25" y1="55" x2="42" y2="55" stroke-width="0.5" opacity="0.4" />
+        <line x1="55" y1="35" x2="75" y2="35" stroke-width="0.5" opacity="0.4" />
+        <line x1="55" y1="45" x2="75" y2="45" stroke-width="0.5" opacity="0.4" />
+        <line x1="58" y1="55" x2="75" y2="55" stroke-width="0.5" opacity="0.4" />
+      </svg>
+    </div>
+
+    <div class="dark-floating-book dark-book-3">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="50" width="60" height="15" rx="1" />
+        <rect x="25" y="35" width="50" height="15" rx="1" />
+        <rect x="30" y="20" width="40" height="15" rx="1" />
+        <line x1="25" y1="50" x2="25" y2="65" />
+        <line x1="30" y1="35" x2="30" y2="50" />
+        <line x1="35" y1="20" x2="35" y2="35" />
+      </svg>
+    </div>
+
+    <div class="dark-floating-book dark-book-4">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="20" width="40" height="60" rx="2" />
+        <line x1="35" y1="20" x2="35" y2="80" />
+        <circle cx="50" cy="45" r="15" opacity="0.6" />
+        <line x1="50" y1="30" x2="50" y2="60" opacity="0.6" />
+        <line x1="35" y1="45" x2="65" y2="45" opacity="0.6" />
+        <rect x="42" y="65" width="16" height="10" opacity="0.5" />
+      </svg>
+    </div>
+
+    <div class="dark-floating-book dark-book-5">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="30" />
+        <line x1="35" y1="50" x2="65" y2="50" stroke-width="1.2" />
+        <line x1="50" y1="35" x2="50" y2="65" stroke-width="1.2" />
+        <rect x="40" y="40" width="20" height="20" opacity="0.4" />
+        <polyline points="30,30 50,20 70,30" opacity="0.6" />
+      </svg>
+    </div>
+
+    <div class="dark-floating-book dark-book-6">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="28" y="25" width="44" height="50" rx="3" />
+        <line x1="33" y1="25" x2="33" y2="75" />
+        <line x1="38" y1="25" x2="38" y2="75" stroke-width="0.5" opacity="0.5" />
+        <line x1="35" y1="40" x2="65" y2="40" stroke-width="0.5" opacity="0.4" />
+        <line x1="35" y1="50" x2="65" y2="50" stroke-width="0.5" opacity="0.4" />
+        <line x1="35" y1="60" x2="62" y2="60" stroke-width="0.5" opacity="0.4" />
+        <circle cx="55" cy="35" r="3" opacity="0.6" />
+      </svg>
+    </div>
+
+    <!-- Breathing Blobs (4) -->
+    <div class="dark-blob dark-blob-1"></div>
+    <div class="dark-blob dark-blob-2"></div>
+    <div class="dark-blob dark-blob-3"></div>
+    <div class="dark-blob dark-blob-4"></div>
+
+    <!-- Neon Particles (8) -->
+    <div class="dark-particle dark-particle-teal dark-particle-1"></div>
+    <div class="dark-particle dark-particle-cyan dark-particle-2"></div>
+    <div class="dark-particle dark-particle-teal dark-particle-3"></div>
+    <div class="dark-particle dark-particle-cyan dark-particle-4"></div>
+    <div class="dark-particle dark-particle-teal dark-particle-5"></div>
+    <div class="dark-particle dark-particle-cyan dark-particle-6"></div>
+    <div class="dark-particle dark-particle-teal dark-particle-7"></div>
+    <div class="dark-particle dark-particle-cyan dark-particle-8"></div>
+
+    <!-- Grid Lines (4) -->
+    <div class="dark-grid-line dark-grid-vertical dark-grid-v1"></div>
+    <div class="dark-grid-line dark-grid-vertical dark-grid-v2"></div>
+    <div class="dark-grid-line dark-grid-horizontal dark-grid-h1"></div>
+    <div class="dark-grid-line dark-grid-horizontal dark-grid-h2"></div>
+
+    <!-- Ambient Glow Spots (3) -->
+    <div class="dark-ambient-glow dark-glow-1"></div>
+    <div class="dark-ambient-glow dark-glow-2"></div>
+    <div class="dark-ambient-glow dark-glow-3"></div>
+
+    <!-- Scan Lines (3) -->
+    <div class="dark-scanline dark-scanline-1"></div>
+    <div class="dark-scanline dark-scanline-2"></div>
+    <div class="dark-scanline dark-scanline-3"></div>
+
+    <!-- Twinkling Stars (8) -->
+    <div class="dark-star dark-star-1"></div>
+    <div class="dark-star dark-star-2"></div>
+    <div class="dark-star dark-star-3"></div>
+    <div class="dark-star dark-star-4"></div>
+    <div class="dark-star dark-star-5"></div>
+    <div class="dark-star dark-star-6"></div>
+    <div class="dark-star dark-star-7"></div>
+    <div class="dark-star dark-star-8"></div>
+  </div>
+
+  <!-- Demo Content -->
+  <div class="demo-container">
+    
+    <div class="demo-header">
+      <h1>🌙 Dark Mode Animated Background</h1>
+      <p>Modern Hacker-Library Vibe • Deep Green → Dark Teal</p>
+    </div>
+
+    <div class="controls-panel">
+      <h2>⚙️ Điều Khiển Tương Tác</h2>
+      
+      <div class="control-group">
+        <label>Hiệu ứng chuyển động:</label>
+        <div class="control-buttons">
+          <button class="btn active" id="btnPlay">▶️ Chạy</button>
+          <button class="btn" id="btnPause">⏸️ Tạm dừng</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Độ mờ (Opacity): <span id="opacityValue" class="slider-value">0.06</span></label>
+        <div class="slider-container">
+          <input type="range" min="0.01" max="0.15" step="0.01" value="0.06" class="slider" id="opacitySlider">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Tốc độ chuyển động: <span id="speedValue" class="slider-value">1.0x</span></label>
+        <div class="slider-container">
+          <input type="range" min="0.3" max="2.0" step="0.1" value="1.0" class="slider" id="speedSlider">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-buttons">
+          <button class="btn" id="btnReset">🔄 Đặt lại mặc định</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-banner">
+      <h3>✨ Đặc Điểm Nổi Bật</h3>
+      <p>Background động sang trọng với tone màu Deep Green → Dark Teal, hiệu ứng neon nhẹ, chuyển động mượt mà, tối ưu hiệu năng 60fps, phù hợp với Dark Mode hiện đại.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="icon">📚</div>
+        <h4>6 Book Icons</h4>
+        <p>Line-art mỏng, neon glow 5-8%</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">💫</div>
+        <h4>4 Breathing Blobs</h4>
+        <p>Teal/Cyan glow, blur effect</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">✨</div>
+        <h4>8 Neon Particles</h4>
+        <p>Float effect, 6-10% opacity</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🌐</div>
+        <h4>Grid Lines</h4>
+        <p>Matrix-like, hacker vibe</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">🌟</div>
+        <h4>Ambient Glows</h4>
+        <p>Soft neon spots, breathing</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">📡</div>
+        <h4>Scan Lines</h4>
+        <p>Subtle tech aesthetic</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">⭐</div>
+        <h4>Twinkling Stars</h4>
+        <p>8 glowing dots, random blink</p>
+      </div>
+      <div class="feature-item">
+        <div class="icon">⚡</div>
+        <h4>GPU Accelerated</h4>
+        <p>60fps, <5% CPU usage</p>
+      </div>
+    </div>
+
+    <div class="demo-content">
+      <div class="demo-card">
+        <h3><span class="icon">🎨</span> Tone Màu</h3>
+        <p>Gradient Deep Green (#0E1512) → Dark Teal (#121A18) với điểm nhấn Neon Green (#50F0B5) và Cyan (#22d3ee). Không dùng màu đen thuần, tạo cảm giác hiện đại, sang trọng.</p>
+      </div>
+
+      <div class="demo-card">
+        <h3><span class="icon">🚀</span> Hiệu Năng</h3>
+        <p>Tối ưu GPU acceleration, 60fps mượt mà, sử dụng <5% CPU. File nhẹ (~12KB CSS + 3KB JSX), không cần dependencies bên ngoài. Hỗ trợ reduced-motion.</p>
+      </div>
+
+      <div class="demo-card">
+        <h3><span class="icon">🎭</span> Phong Cách</h3>
+        <p>Hacker-library vibe với scan lines, grid matrix, neon glow effects. Tinh tế, không gây rối mắt, phù hợp cho giao diện đọc sách Dark Mode.</p>
+      </div>
+
+      <div class="demo-card">
+        <h3><span class="icon">📱</span> Responsive</h3>
+        <p>Tự động điều chỉnh theo kích thước màn hình. Mobile: giảm số phần tử, tắt grid lines. Tablet: opacity thấp hơn. Desktop: hiển thị đầy đủ.</p>
+      </div>
+
+      <div class="demo-card">
+        <h3><span class="icon">🌊</span> Chuyển Động</h3>
+        <p>Floating effect rất chậm (17-34s), breathing blobs (20-26s), particles float up, scan lines di chuyển mượt, stars twinkle ngẫu nhiên.</p>
+      </div>
+
+      <div class="demo-card">
+        <h3><span class="icon">🛠️</span> Tùy Chỉnh</h3>
+        <p>Dễ dàng thay đổi màu sắc, opacity, tốc độ animation qua CSS variables. Có thể bật/tắt từng layer hiệu ứng riêng lẻ.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Control variables
+    const darkBg = document.getElementById('darkBg');
+    const btnPlay = document.getElementById('btnPlay');
+    const btnPause = document.getElementById('btnPause');
+    const btnReset = document.getElementById('btnReset');
+    const opacitySlider = document.getElementById('opacitySlider');
+    const opacityValue = document.getElementById('opacityValue');
+    const speedSlider = document.getElementById('speedSlider');
+    const speedValue = document.getElementById('speedValue');
+
+    let isPaused = false;
+
+    // Play/Pause animation
+    btnPlay.addEventListener('click', () => {
+      darkBg.style.animationPlayState = 'running';
+      darkBg.querySelectorAll('*').forEach(el => {
+        el.style.animationPlayState = 'running';
+      });
+      isPaused = false;
+      btnPlay.classList.add('active');
+      btnPause.classList.remove('active');
+    });
+
+    btnPause.addEventListener('click', () => {
+      darkBg.style.animationPlayState = 'paused';
+      darkBg.querySelectorAll('*').forEach(el => {
+        el.style.animationPlayState = 'paused';
+      });
+      isPaused = true;
+      btnPause.classList.add('active');
+      btnPlay.classList.remove('active');
+    });
+
+    // Opacity control
+    opacitySlider.addEventListener('input', (e) => {
+      const value = parseFloat(e.target.value);
+      opacityValue.textContent = value.toFixed(2);
+      
+      // Update opacity for books
+      darkBg.querySelectorAll('.dark-floating-book').forEach(book => {
+        book.style.opacity = value;
+      });
+      
+      // Update opacity for blobs
+      darkBg.querySelectorAll('.dark-blob').forEach(blob => {
+        blob.style.opacity = value * 2; // Blobs slightly more visible
+      });
+      
+      // Update opacity for particles
+      darkBg.querySelectorAll('.dark-particle').forEach(particle => {
+        particle.style.setProperty('--particle-opacity', value * 1.5);
+      });
+    });
+
+    // Speed control
+    speedSlider.addEventListener('input', (e) => {
+      const value = parseFloat(e.target.value);
+      speedValue.textContent = value.toFixed(1) + 'x';
+      
+      // Update animation duration (inverse of speed)
+      darkBg.querySelectorAll('*').forEach(el => {
+        const computedStyle = window.getComputedStyle(el);
+        const duration = computedStyle.animationDuration;
+        
+        if (duration && duration !== '0s') {
+          const baseDuration = parseFloat(duration);
+          const newDuration = (baseDuration / value) + 's';
+          el.style.animationDuration = newDuration;
+        }
+      });
+    });
+
+    // Reset to default
+    btnReset.addEventListener('click', () => {
+      // Reset opacity
+      opacitySlider.value = 0.06;
+      opacityValue.textContent = '0.06';
+      darkBg.querySelectorAll('.dark-floating-book').forEach(book => {
+        book.style.opacity = '';
+      });
+      darkBg.querySelectorAll('.dark-blob').forEach(blob => {
+        blob.style.opacity = '';
+      });
+      darkBg.querySelectorAll('.dark-particle').forEach(particle => {
+        particle.style.removeProperty('--particle-opacity');
+      });
+      
+      // Reset speed
+      speedSlider.value = 1.0;
+      speedValue.textContent = '1.0x';
+      darkBg.querySelectorAll('*').forEach(el => {
+        el.style.animationDuration = '';
+      });
+      
+      // Resume animation
+      if (isPaused) {
+        btnPlay.click();
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI/UX Redesign Preview - Book Management App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #F0FDFA 0%, #FFFFFF 100%);
+            padding: 40px 20px;
+            color: #1F2937;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 42px;
+            color: #1F2937;
+            margin-bottom: 12px;
+        }
+
+        .header .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-card h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .comparison-card.before h2 {
+            color: #EF4444;
+        }
+
+        .comparison-card.after h2 {
+            color: #10b981;
+        }
+
+        .comparison-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .comparison-card li {
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .comparison-card.before li {
+            background: #FEE2E2;
+        }
+
+        .comparison-card.after li {
+            background: #D1FAE5;
+        }
+
+        .preview-section {
+            margin-bottom: 60px;
+        }
+
+        .preview-section h2 {
+            font-size: 32px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .mockup {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            margin-bottom: 40px;
+        }
+
+        .book-detail-demo {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 48px;
+        }
+
+        .book-image-demo {
+            background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+            border-radius: 16px;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 120px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .book-info-demo {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .book-header-demo {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .book-title-demo {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1F2937;
+        }
+
+        .report-btn-demo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            background: white;
+            color: #6B7280;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .report-btn-demo:hover {
+            border-color: #10b981;
+            color: #10b981;
+            background: #F0FDF4;
+        }
+
+        .author-demo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            color: #6B7280;
+        }
+
+        .rating-demo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stars-demo {
+            color: #FCD34D;
+            font-size: 20px;
+        }
+
+        .meta-card-demo {
+            background: #F9FAFB;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .meta-row-demo {
+            display: grid;
+            grid-template-columns: 24px 140px 1fr;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .meta-row-demo:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta-row-demo i {
+            color: #10b981;
+        }
+
+        .status-section-demo {
+            background: linear-gradient(135deg, #F0FDF4, #ECFDF5);
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-buttons-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .status-btn-demo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 14px 8px;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            background: white;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .status-btn-demo.active {
+            border-color: #10b981;
+            background: #10b981;
+            color: white;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .modal-demo {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .modal-header-demo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 28px;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .modal-body-demo {
+            padding: 28px;
+        }
+
+        .type-buttons-demo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .type-btn-demo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .type-btn-demo.active {
+            border-color: #10b981;
+            background: #D1FAE5;
+            color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .type-btn-demo i {
+            font-size: 24px;
+        }
+
+        .form-group-demo {
+            margin-bottom: 24px;
+        }
+
+        .form-label-demo {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .form-select-demo,
+        .form-textarea-demo {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-textarea-demo {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .modal-actions-demo {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .btn-demo {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary-demo {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+
+        .btn-primary-demo {
+            background: #10b981;
+            color: white;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, #D1FAE5, #A7F3D0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #10b981;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 8px;
+            color: #1F2937;
+        }
+
+        .feature-card p {
+            color: #6B7280;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .book-detail-demo {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎨 UI/UX Redesign Preview</h1>
+            <span class="badge">Modern • Minimal • User-First</span>
+        </div>
+
+        <!-- Before vs After -->
+        <div class="comparison">
+            <div class="comparison-card before">
+                <h2><i class="fas fa-times-circle"></i> Before</h2>
+                <ul>
+                    <li><i class="fas fa-times"></i> Categories tab cluttering navbar</li>
+                    <li><i class="fas fa-times"></i> Risky Delete/Edit buttons</li>
+                    <li><i class="fas fa-times"></i> Too much information</li>
+                    <li><i class="fas fa-times"></i> Inconsistent design</li>
+                    <li><i class="fas fa-times"></i> Complex navigation</li>
+                </ul>
+            </div>
+
+            <div class="comparison-card after">
+                <h2><i class="fas fa-check-circle"></i> After</h2>
+                <ul>
+                    <li><i class="fas fa-check"></i> Clean navbar (2 tabs only)</li>
+                    <li><i class="fas fa-check"></i> Safe Report system</li>
+                    <li><i class="fas fa-check"></i> Focused essentials</li>
+                    <li><i class="fas fa-check"></i> Unified design system</li>
+                    <li><i class="fas fa-check"></i> Simple navigation</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Book Detail Preview -->
+        <div class="preview-section">
+            <h2>📖 Book Detail Page</h2>
+            <div class="mockup">
+                <div class="book-detail-demo">
+                    <div class="book-image-demo">📚</div>
+                    <div class="book-info-demo">
+                        <div class="book-header-demo">
+                            <h1 class="book-title-demo">The Great Book</h1>
+                            <button class="report-btn-demo">
+                                <i class="fas fa-exclamation-circle"></i>
+                                Report Issue
+                            </button>
+                        </div>
+
+                        <div class="author-demo">
+                            <i class="fas fa-user-edit"></i>
+                            <span>John Doe, Jane Smith</span>
+                        </div>
+
+                        <div class="rating-demo">
+                            <div class="stars-demo">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span style="font-weight: 600;">5.0</span>
+                            <span style="color: #9CA3AF; font-size: 14px;">(128 đánh giá)</span>
+                        </div>
+
+                        <div class="meta-card-demo">
+                            <div class="meta-row-demo">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span style="color: #6B7280; font-weight: 500;">Năm xuất bản</span>
+                                <span>2024</span>
+                            </div>
+                            <div class="meta-row-demo">
+                                <i class="fas fa-building"></i>
+                                <span style="color: #6B7280; font-weight: 500;">Nhà xuất bản</span>
+                                <span>ABC Publishing</span>
+                            </div>
+                            <div class="meta-row-demo">
+                                <i class="fas fa-barcode"></i>
+                                <span style="color: #6B7280; font-weight: 500;">ISBN</span>
+                                <span>978-123-456-789</span>
+                            </div>
+                        </div>
+
+                        <div class="status-section-demo">
+                            <div style="font-size: 14px; font-weight: 600; color: #6B7280; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px;">
+                                TRẠNG THÁI ĐỌC
+                            </div>
+                            <div class="status-buttons-demo">
+                                <div class="status-btn-demo active">
+                                    <i class="fas fa-book-open" style="font-size: 20px;"></i>
+                                    Đang đọc
+                                </div>
+                                <div class="status-btn-demo">
+                                    <i class="fas fa-check-circle" style="font-size: 20px;"></i>
+                                    Đã đọc
+                                </div>
+                                <div class="status-btn-demo">
+                                    <i class="fas fa-bookmark" style="font-size: 20px;"></i>
+                                    Muốn đọc
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Modal Preview -->
+        <div class="preview-section">
+            <h2>🚨 Report Modal</h2>
+            <div class="modal-demo">
+                <div class="modal-header-demo">
+                    <h2 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 22px;">
+                        <i class="fas fa-exclamation-circle" style="color: #10b981;"></i>
+                        Báo cáo vấn đề
+                    </h2>
+                    <button style="border: none; background: #F3F4F6; padding: 8px 12px; border-radius: 8px; cursor: pointer;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="modal-body-demo">
+                    <div style="background: #F9FAFB; padding: 16px; border-radius: 12px; display: flex; gap: 16px; margin-bottom: 24px; border: 1px solid #E5E7EB;">
+                        <div style="width: 60px; height: 90px; background: linear-gradient(135deg, #D1FAE5, #A7F3D0); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 32px;">📚</div>
+                        <div>
+                            <h3 style="margin: 0 0 6px 0; font-size: 16px;">The Great Book</h3>
+                            <p style="margin: 0; color: #6B7280; font-size: 14px;">by John Doe</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group-demo">
+                        <div class="form-label-demo">Loại yêu cầu</div>
+                        <div class="type-buttons-demo">
+                            <div class="type-btn-demo active">
+                                <i class="fas fa-edit"></i>
+                                <span>Yêu cầu chỉnh sửa</span>
+                            </div>
+                            <div class="type-btn-demo">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Yêu cầu xóa</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group-demo">
+                        <label class="form-label-demo">Lý do <span style="color: #EF4444;">*</span></label>
+                        <select class="form-select-demo">
+                            <option>-- Chọn lý do --</option>
+                            <option>Thông tin sai</option>
+                            <option>Thiếu thông tin</option>
+                            <option>Tác giả không chính xác</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-demo">
+                        <label class="form-label-demo">Mô tả chi tiết <span style="color: #EF4444;">*</span></label>
+                        <textarea class="form-textarea-demo" placeholder="Vui lòng mô tả chi tiết vấn đề cần chỉnh sửa..."></textarea>
+                        <div style="text-align: right; font-size: 13px; color: #9CA3AF; margin-top: 6px;">0/1000 ký tự</div>
+                    </div>
+
+                    <div class="modal-actions-demo">
+                        <button class="btn-demo btn-secondary-demo">Hủy</button>
+                        <button class="btn-demo btn-primary-demo">
+                            <i class="fas fa-paper-plane"></i> Gửi yêu cầu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Features -->
+        <div class="preview-section">
+            <h2>✨ Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>An toàn</h3>
+                    <p>Hệ thống báo cáo thay vì xóa/sửa trực tiếp, giảm thiểu rủi ro</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-compress-alt"></i>
+                    </div>
+                    <h3>Tối giản</h3>
+                    <p>Loại bỏ yếu tố thừa, tập trung vào thông tin cần thiết</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive</h3>
+                    <p>Hoạt động mượt mà trên mọi thiết bị: desktop, tablet, mobile</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Hiện đại</h3>
+                    <p>Thiết kế theo xu hướng mới nhất với màu sắc nhẹ nhàng</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-universal-access"></i>
+                    </div>
+                    <h3>Accessibility</h3>
+                    <p>Hỗ trợ keyboard navigation, screen reader, color contrast</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h3>Nhất quán</h3>
+                    <p>Design system thống nhất: colors, typography, spacing</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; padding: 40px 0; color: #6B7280; border-top: 1px solid #E5E7EB; margin-top: 60px;">
+            <p style="margin-bottom: 8px;"><strong>✅ Frontend Implemented | ⏳ Backend Pending</strong></p>
+            <p style="font-size: 14px;">See <code>REDESIGN_SUMMARY.md</code> and <code>VISUAL_MOCKUPS.md</code> for full documentation</p>
+        </div>
+    </div>
+</body>
+</html>

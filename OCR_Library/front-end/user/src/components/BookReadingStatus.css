@@ -1,0 +1,257 @@
+/**
+ * Styles cho Reading Status Buttons
+ * Tương thích với theme hiện tại (light/dark mode)
+ */
+
+.reading-status-section {
+  margin-top: 2rem;
+}
+
+.section-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Base button styles */
+.status-btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  
+  /* Inactive state */
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.status-btn i {
+  font-size: 1.125rem;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect cho inactive buttons */
+.status-btn:not(.active):hover {
+  background: var(--bg-tertiary);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Hover effect cho active buttons */
+.status-btn.active:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* Active state - "Đang đọc" (Blue) */
+.status-btn.active.reading {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  border-color: #3b82f6;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+  animation: statusActivate 0.3s ease;
+}
+
+.status-btn.active.reading i {
+  color: white;
+  animation: iconPulse 0.5s ease;
+}
+
+/* Active state - "Đã đọc" (Green) */
+.status-btn.active.read {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border-color: #10b981;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+  animation: statusActivate 0.3s ease;
+}
+
+.status-btn.active.read i {
+  color: white;
+  animation: iconPulse 0.5s ease;
+}
+
+/* Active state - "Muốn đọc" (Orange) */
+.status-btn.active.want {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+  border-color: #f59e0b;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+  animation: statusActivate 0.3s ease;
+}
+
+.status-btn.active.want i {
+  color: white;
+  animation: iconPulse 0.5s ease;
+}
+
+/* Loading state */
+.status-btn.loading {
+  opacity: 0.7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.status-btn.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 1.5s infinite;
+}
+
+/* Disabled state */
+.status-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Animations */
+@keyframes statusActivate {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Ripple effect khi click */
+.status-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.status-btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Dark mode adjustments */
+[data-theme="dark"] .status-btn:not(.active) {
+  background: var(--bg-secondary);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .status-btn:not(.active):hover {
+  background: var(--bg-tertiary);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .status-buttons {
+    flex-direction: column;
+  }
+
+  .status-btn {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+/* Focus state cho accessibility */
+.status-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+}
+
+.status-btn.active:focus {
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3),
+              0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+/* Animation cho icon khi hover */
+.status-btn:hover i {
+  transform: scale(1.1);
+}
+
+/* Glow effect cho active buttons */
+.status-btn.active.reading::after,
+.status-btn.active.read::after,
+.status-btn.active.want::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.status-btn.active.reading:hover::after {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+  opacity: 1;
+}
+
+.status-btn.active.read:hover::after {
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+  opacity: 1;
+}
+
+.status-btn.active.want:hover::after {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.2) 0%, transparent 70%);
+  opacity: 1;
+}

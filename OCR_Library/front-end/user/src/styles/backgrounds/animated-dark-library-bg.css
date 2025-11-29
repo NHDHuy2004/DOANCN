@@ -1,0 +1,648 @@
+/* ===================================
+   ANIMATED DARK LIBRARY BACKGROUND
+   Modern Hacker-Library Vibe for Dark Mode
+   Deep Green → Dark Teal Theme
+   =================================== */
+
+.animated-dark-library-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0E1512;
+}
+
+/* ===================================
+   BASE GRADIENT BACKGROUND
+   Deep Green → Dark Teal → Charcoal
+   =================================== */
+
+.animated-dark-library-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    #0E1512 0%,
+    #101C16 25%,
+    #121A18 50%,
+    #0f1a1a 75%,
+    #0d1415 100%
+  );
+  animation: darkGradientShift 25s ease-in-out infinite;
+}
+
+@keyframes darkGradientShift {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.98;
+    filter: brightness(1.05);
+  }
+}
+
+/* ===================================
+   GLOWING BOOK ICONS (LINE ART)
+   Ultra Thin, Subtle Glow, 5-8% Opacity
+   =================================== */
+
+.dark-floating-book {
+  position: absolute;
+  opacity: 0.06;
+  animation: darkFloatBook linear infinite;
+  filter: drop-shadow(0 0 8px rgba(80, 240, 181, 0.2));
+}
+
+.dark-floating-book svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: url(#neonGradient);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Book Positions */
+.dark-book-1 {
+  top: 8%;
+  right: 12%;
+  width: 90px;
+  height: 90px;
+  animation-duration: 28s;
+  animation-delay: 0s;
+}
+
+.dark-book-2 {
+  top: 45%;
+  left: 8%;
+  width: 110px;
+  height: 110px;
+  animation-duration: 32s;
+  animation-delay: 6s;
+}
+
+.dark-book-3 {
+  bottom: 18%;
+  left: 55%;
+  width: 75px;
+  height: 75px;
+  animation-duration: 30s;
+  animation-delay: 12s;
+}
+
+.dark-book-4 {
+  top: 20%;
+  left: 25%;
+  width: 95px;
+  height: 95px;
+  animation-duration: 34s;
+  animation-delay: 4s;
+}
+
+.dark-book-5 {
+  bottom: 12%;
+  right: 18%;
+  width: 100px;
+  height: 100px;
+  animation-duration: 29s;
+  animation-delay: 10s;
+}
+
+.dark-book-6 {
+  top: 60%;
+  right: 35%;
+  width: 85px;
+  height: 85px;
+  animation-duration: 31s;
+  animation-delay: 8s;
+}
+
+@keyframes darkFloatBook {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.06;
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px) rotate(3deg);
+    opacity: 0.08;
+  }
+  50% {
+    transform: translateY(-12px) translateX(-8px) rotate(-2deg);
+    opacity: 0.07;
+  }
+  75% {
+    transform: translateY(-25px) translateX(12px) rotate(4deg);
+    opacity: 0.08;
+  }
+}
+
+/* ===================================
+   DARK BREATHING BLOBS
+   Deep Teal/Cyan with Glow
+   =================================== */
+
+.dark-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  animation: darkBlobBreathe ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+.dark-blob-1 {
+  top: 15%;
+  left: 8%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(
+    circle,
+    rgba(80, 240, 181, 0.25) 0%,
+    rgba(16, 185, 129, 0.15) 40%,
+    transparent 70%
+  );
+  animation-duration: 20s;
+  animation-delay: 0s;
+}
+
+.dark-blob-2 {
+  bottom: 10%;
+  right: 12%;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(
+    circle,
+    rgba(6, 182, 212, 0.2) 0%,
+    rgba(14, 116, 144, 0.12) 40%,
+    transparent 70%
+  );
+  animation-duration: 24s;
+  animation-delay: 6s;
+}
+
+.dark-blob-3 {
+  top: 55%;
+  right: 28%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(
+    circle,
+    rgba(110, 231, 183, 0.18) 0%,
+    rgba(52, 211, 153, 0.1) 40%,
+    transparent 70%
+  );
+  animation-duration: 22s;
+  animation-delay: 12s;
+}
+
+.dark-blob-4 {
+  top: 30%;
+  left: 40%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.16) 0%,
+    rgba(6, 182, 212, 0.08) 40%,
+    transparent 70%
+  );
+  animation-duration: 26s;
+  animation-delay: 4s;
+}
+
+@keyframes darkBlobBreathe {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.12;
+  }
+  33% {
+    transform: translate(25px, -15px) scale(1.08);
+    opacity: 0.16;
+  }
+  66% {
+    transform: translate(-18px, 20px) scale(0.95);
+    opacity: 0.1;
+  }
+}
+
+/* ===================================
+   NEON PARTICLES (GLOWING DOTS)
+   Teal/Cyan with Glow Effect
+   =================================== */
+
+.dark-particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  animation: darkParticleFloat linear infinite;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* Teal particles */
+.dark-particle-teal {
+  background: radial-gradient(circle, #50F0B5 0%, #10b981 100%);
+  color: #50F0B5;
+}
+
+/* Cyan particles */
+.dark-particle-cyan {
+  background: radial-gradient(circle, #22d3ee 0%, #06b6d4 100%);
+  color: #22d3ee;
+}
+
+/* Particle positions */
+.dark-particle-1 {
+  top: 20%;
+  left: 25%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 18s;
+  animation-delay: 0s;
+}
+
+.dark-particle-2 {
+  top: 65%;
+  left: 75%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 22s;
+  animation-delay: 4s;
+}
+
+.dark-particle-3 {
+  top: 85%;
+  left: 15%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 20s;
+  animation-delay: 8s;
+}
+
+.dark-particle-4 {
+  top: 30%;
+  right: 20%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 19s;
+  animation-delay: 3s;
+}
+
+.dark-particle-5 {
+  bottom: 25%;
+  left: 55%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 21s;
+  animation-delay: 10s;
+}
+
+.dark-particle-6 {
+  top: 40%;
+  left: 12%;
+  width: 4px;
+  height: 4px;
+  animation-duration: 17s;
+  animation-delay: 2s;
+}
+
+.dark-particle-7 {
+  top: 70%;
+  right: 30%;
+  width: 5px;
+  height: 5px;
+  animation-duration: 23s;
+  animation-delay: 6s;
+}
+
+.dark-particle-8 {
+  top: 50%;
+  left: 68%;
+  width: 3px;
+  height: 3px;
+  animation-duration: 18s;
+  animation-delay: 12s;
+}
+
+@keyframes darkParticleFloat {
+  0% {
+    transform: translateY(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-100px) scale(1);
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-200px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ===================================
+   GLOWING GRID LINES (SUBTLE)
+   Matrix-like vertical/horizontal lines
+   =================================== */
+
+.dark-grid-line {
+  position: absolute;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(80, 240, 181, 0.04) 50%,
+    transparent 100%
+  );
+  animation: darkGridSlide linear infinite;
+}
+
+.dark-grid-vertical {
+  width: 1px;
+  height: 100%;
+  animation-name: darkGridSlideVertical;
+}
+
+.dark-grid-horizontal {
+  width: 100%;
+  height: 1px;
+  animation-name: darkGridSlideHorizontal;
+}
+
+.dark-grid-v1 {
+  left: 20%;
+  animation-duration: 35s;
+  animation-delay: 0s;
+}
+
+.dark-grid-v2 {
+  left: 60%;
+  animation-duration: 40s;
+  animation-delay: 8s;
+}
+
+.dark-grid-h1 {
+  top: 25%;
+  animation-duration: 38s;
+  animation-delay: 4s;
+}
+
+.dark-grid-h2 {
+  top: 70%;
+  animation-duration: 42s;
+  animation-delay: 12s;
+}
+
+@keyframes darkGridSlideVertical {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.04;
+  }
+  90% {
+    opacity: 0.04;
+  }
+  100% {
+    transform: translateX(200%);
+    opacity: 0;
+  }
+}
+
+@keyframes darkGridSlideHorizontal {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.04;
+  }
+  90% {
+    opacity: 0.04;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+/* ===================================
+   AMBIENT GLOW SPOTS
+   Soft Neon Glow Effect
+   =================================== */
+
+.dark-ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.08;
+  animation: darkGlowPulse 12s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+.dark-glow-1 {
+  top: 5%;
+  right: 15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(
+    circle,
+    rgba(80, 240, 181, 0.3) 0%,
+    rgba(16, 185, 129, 0.15) 30%,
+    transparent 60%
+  );
+  animation-delay: 0s;
+}
+
+.dark-glow-2 {
+  bottom: 5%;
+  left: 10%;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(
+    circle,
+    rgba(6, 182, 212, 0.25) 0%,
+    rgba(14, 116, 144, 0.12) 30%,
+    transparent 60%
+  );
+  animation-delay: 6s;
+}
+
+.dark-glow-3 {
+  top: 50%;
+  left: 50%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.2) 0%,
+    rgba(6, 182, 212, 0.1) 30%,
+    transparent 60%
+  );
+  animation-delay: 3s;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes darkGlowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.08;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.14;
+  }
+}
+
+/* ===================================
+   SUBTLE SCAN LINES (HACKER VIBE)
+   Very Subtle, Adds Depth
+   =================================== */
+
+.dark-scanline {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(80, 240, 181, 0.02) 50%,
+    transparent 100%
+  );
+  animation: darkScanlineMove linear infinite;
+  opacity: 0.5;
+}
+
+.dark-scanline-1 {
+  animation-duration: 45s;
+  animation-delay: 0s;
+}
+
+.dark-scanline-2 {
+  animation-duration: 50s;
+  animation-delay: 15s;
+}
+
+.dark-scanline-3 {
+  animation-duration: 48s;
+  animation-delay: 30s;
+}
+
+@keyframes darkScanlineMove {
+  0% {
+    top: -2px;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* ===================================
+   CONSTELLATION DOTS (STARS)
+   Tiny Glowing Dots Like Stars
+   =================================== */
+
+.dark-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #50F0B5;
+  border-radius: 50%;
+  opacity: 0;
+  animation: darkStarTwinkle ease-in-out infinite;
+  box-shadow: 0 0 3px rgba(80, 240, 181, 0.6);
+}
+
+.dark-star-1 { top: 15%; left: 18%; animation-duration: 8s; animation-delay: 0s; }
+.dark-star-2 { top: 32%; left: 72%; animation-duration: 10s; animation-delay: 2s; }
+.dark-star-3 { top: 58%; left: 28%; animation-duration: 9s; animation-delay: 4s; }
+.dark-star-4 { top: 75%; left: 85%; animation-duration: 11s; animation-delay: 1s; }
+.dark-star-5 { top: 42%; left: 45%; animation-duration: 7s; animation-delay: 3s; }
+.dark-star-6 { top: 88%; left: 38%; animation-duration: 12s; animation-delay: 5s; }
+.dark-star-7 { top: 25%; left: 92%; animation-duration: 9s; animation-delay: 6s; }
+.dark-star-8 { top: 68%; left: 62%; animation-duration: 8s; animation-delay: 2.5s; }
+
+@keyframes darkStarTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+/* ===================================
+   PERFORMANCE OPTIMIZATION
+   =================================== */
+
+.animated-dark-library-bg * {
+  will-change: transform, opacity;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animated-dark-library-bg * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===================================
+   RESPONSIVE ADJUSTMENTS
+   =================================== */
+
+@media (max-width: 768px) {
+  .dark-floating-book {
+    width: 60px !important;
+    height: 60px !important;
+  }
+  
+  .dark-blob {
+    width: 250px !important;
+    height: 250px !important;
+  }
+  
+  .dark-ambient-glow {
+    width: 400px !important;
+    height: 400px !important;
+  }
+
+  .dark-grid-line {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dark-particle,
+  .dark-scanline,
+  .dark-star {
+    display: none;
+  }
+  
+  .dark-floating-book {
+    opacity: 0.04 !important;
+  }
+}
+
+/* ===================================
+   SVG GRADIENT DEFINITIONS
+   (Inline in component)
+   =================================== */
+
+/* Neon gradient will be defined in SVG defs */

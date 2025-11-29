@@ -1,0 +1,23 @@
+# ==========================================
+# MongoDB Configuration
+# ==========================================
+# Kết nối đến MongoDB Atlas - Database: WebDatabase
+# Cluster: webocr.irbr7kd.mongodb.net
+# Password: 0GYQlUpOAhup1Azj
+
+MONGODB_URI=mongodb+srv://2000005:0GYQlUpOAhup1Azj@webocr.irbr7kd.mongodb.net/WebDatabase?retryWrites=true&w=majority&appName=WebOCR
+
+# ==========================================
+# JWT Configuration
+# ==========================================
+JWT_SECRET=webocr-secret-key-2025
+
+# ==========================================
+# Server Configuration
+# ==========================================
+PORT=3000
+
+# ==========================================
+# Cloudinary Configuration
+# ==========================================
+CLOUDINARY_URL=cloudinary://738911351824696:ZXQlD-LU2GcRnjGVbXMWOLtqNyY@dbrickzsk

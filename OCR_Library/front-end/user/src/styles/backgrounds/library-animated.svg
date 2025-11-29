@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ECFDF5;stop-opacity:1">
+        <animate attributeName="stop-color" values="#ECFDF5;#D1FAE5;#ECFDF5" dur="20s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" style="stop-color:#F0FDF4;stop-opacity:1">
+        <animate attributeName="stop-color" values="#F0FDF4;#D1FAE5;#F0FDF4" dur="25s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:1">
+        <animate attributeName="stop-color" values="#FFFFFF;#F9FAFB;#FFFFFF" dur="22s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    
+    <linearGradient id="bookStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#059669;stop-opacity:0.05"/>
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:0.03"/>
+    </linearGradient>
+    
+    <radialGradient id="blobGradient1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#D1FAE5;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#ECFDF5;stop-opacity:0"/>
+    </radialGradient>
+    
+    <radialGradient id="blobGradient2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#A7F3D0;stop-opacity:0.12"/>
+      <stop offset="100%" style="stop-color:#D1FAE5;stop-opacity:0"/>
+    </radialGradient>
+    
+    <radialGradient id="blobGradient3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#6EE7B7;stop-opacity:0.1"/>
+      <stop offset="100%" style="stop-color:#ECFDF5;stop-opacity:0"/>
+    </radialGradient>
+    
+    <!-- Filter for soft glow -->
+    <filter id="softGlow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background Gradient -->
+  <rect width="1920" height="1080" fill="url(#bgGradient)"/>
+  
+  <!-- Blob 1 - Large, top left, breathing effect -->
+  <ellipse cx="300" cy="200" rx="200" ry="180" fill="url(#blobGradient1)" filter="url(#softGlow)" opacity="0.8">
+    <animate attributeName="rx" values="200;220;195;200" dur="18s" repeatCount="indefinite"/>
+    <animate attributeName="ry" values="180;195;175;180" dur="18s" repeatCount="indefinite"/>
+    <animate attributeName="cx" values="300;320;290;300" dur="25s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="200;190;210;200" dur="25s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.8;0.9;0.75;0.8" dur="18s" repeatCount="indefinite"/>
+  </ellipse>
+  
+  <!-- Blob 2 - Medium, bottom right, breathing effect -->
+  <ellipse cx="1650" cy="900" rx="180" ry="200" fill="url(#blobGradient2)" filter="url(#softGlow)" opacity="0.7">
+    <animate attributeName="rx" values="180;195;170;180" dur="22s" repeatCount="indefinite"/>
+    <animate attributeName="ry" values="200;215;190;200" dur="22s" repeatCount="indefinite"/>
+    <animate attributeName="cx" values="1650;1630;1660;1650" dur="28s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="900;920;890;900" dur="28s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.7;0.85;0.65;0.7" dur="22s" repeatCount="indefinite"/>
+  </ellipse>
+  
+  <!-- Blob 3 - Small, center, breathing effect -->
+  <ellipse cx="960" cy="540" rx="150" ry="140" fill="url(#blobGradient3)" filter="url(#softGlow)" opacity="0.6">
+    <animate attributeName="rx" values="150;165;145;150" dur="20s" repeatCount="indefinite"/>
+    <animate attributeName="ry" values="140;150;135;140" dur="20s" repeatCount="indefinite"/>
+    <animate attributeName="cx" values="960;980;950;960" dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="cy" values="540;530;550;540" dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.6;0.75;0.55;0.6" dur="20s" repeatCount="indefinite"/>
+  </ellipse>
+  
+  <!-- Abstract Wave Lines -->
+  <path d="M 0 300 Q 480 280, 960 300 T 1920 300" 
+        stroke="#059669" stroke-width="2" fill="none" opacity="0.04" stroke-linecap="round">
+    <animate attributeName="d" 
+             values="M 0 300 Q 480 280, 960 300 T 1920 300;
+                     M 0 300 Q 480 320, 960 300 T 1920 300;
+                     M 0 300 Q 480 280, 960 300 T 1920 300" 
+             dur="15s" repeatCount="indefinite"/>
+  </path>
+  
+  <path d="M 0 700 Q 480 720, 960 700 T 1920 700" 
+        stroke="#10b981" stroke-width="2" fill="none" opacity="0.04" stroke-linecap="round">
+    <animate attributeName="d" 
+             values="M 0 700 Q 480 720, 960 700 T 1920 700;
+                     M 0 700 Q 480 680, 960 700 T 1920 700;
+                     M 0 700 Q 480 720, 960 700 T 1920 700" 
+             dur="18s" repeatCount="indefinite"/>
+  </path>
+  
+  <!-- Book Icon 1 - Top right, floating -->
+  <g transform="translate(1500, 150)" opacity="0.04">
+    <rect x="0" y="0" width="60" height="80" rx="3" fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <line x1="5" y1="0" x2="5" y2="80" stroke="url(#bookStroke)" stroke-width="1"/>
+    <line x1="10" y1="0" x2="10" y2="80" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.5"/>
+    <line x1="15" y1="20" x2="50" y2="20" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    <line x1="15" y1="35" x2="50" y2="35" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    <line x1="15" y1="50" x2="45" y2="50" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    
+    <animateTransform attributeName="transform" type="translate"
+                      values="1500,150; 1505,140; 1495,155; 1500,150"
+                      dur="28s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.04;0.05;0.035;0.04" dur="28s" repeatCount="indefinite"/>
+  </g>
+  
+  <!-- Book Icon 2 - Left center, floating -->
+  <g transform="translate(200, 500)" opacity="0.04">
+    <path d="M 10 10 Q 10 5, 15 5 L 45 5 Q 50 5, 50 10 L 50 75 Q 50 72, 45 72 L 15 72 Q 10 72, 10 67 Z" 
+          fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <path d="M 90 10 Q 90 5, 85 5 L 55 5 Q 50 5, 50 10 L 50 75 Q 50 72, 55 72 L 85 72 Q 90 72, 90 67 Z" 
+          fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <line x1="50" y1="5" x2="50" y2="75" stroke="url(#bookStroke)" stroke-width="1"/>
+    <line x1="20" y1="25" x2="45" y2="25" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    <line x1="20" y1="40" x2="45" y2="40" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    <line x1="55" y1="25" x2="80" y2="25" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    <line x1="55" y1="40" x2="80" y2="40" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    
+    <animateTransform attributeName="transform" type="translate"
+                      values="200,500; 195,510; 205,495; 200,500"
+                      dur="32s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.04;0.05;0.03;0.04" dur="32s" repeatCount="indefinite"/>
+  </g>
+  
+  <!-- Book Icon 3 - Bottom center, floating -->
+  <g transform="translate(900, 850)" opacity="0.04">
+    <rect x="10" y="30" width="70" height="18" rx="2" fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <rect x="15" y="15" width="60" height="18" rx="2" fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <rect x="20" y="0" width="50" height="18" rx="2" fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <line x1="15" y1="30" x2="15" y2="48" stroke="url(#bookStroke)" stroke-width="1"/>
+    <line x1="20" y1="15" x2="20" y2="33" stroke="url(#bookStroke)" stroke-width="1"/>
+    <line x1="25" y1="0" x2="25" y2="18" stroke="url(#bookStroke)" stroke-width="1"/>
+    
+    <animateTransform attributeName="transform" type="translate"
+                      values="900,850; 910,845; 895,855; 900,850"
+                      dur="30s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.04;0.045;0.035;0.04" dur="30s" repeatCount="indefinite"/>
+  </g>
+  
+  <!-- Book Icon 4 - Top left, floating -->
+  <g transform="translate(400, 100)" opacity="0.04">
+    <circle cx="40" cy="40" r="35" fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <line x1="20" y1="40" x2="60" y2="40" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <line x1="40" y1="20" x2="40" y2="60" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <rect x="28" y="28" width="24" height="24" fill="none" stroke="url(#bookStroke)" stroke-width="1" opacity="0.4"/>
+    
+    <animateTransform attributeName="transform" type="translate"
+                      values="400,100; 405,95; 395,105; 400,100"
+                      dur="26s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.04;0.05;0.035;0.04" dur="26s" repeatCount="indefinite"/>
+  </g>
+  
+  <!-- Book Icon 5 - Right center, floating -->
+  <g transform="translate(1600, 600)" opacity="0.04">
+    <rect x="0" y="0" width="55" height="70" rx="4" fill="none" stroke="url(#bookStroke)" stroke-width="1.5"/>
+    <line x1="5" y1="0" x2="5" y2="70" stroke="url(#bookStroke)" stroke-width="1"/>
+    <line x1="10" y1="0" x2="10" y2="70" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.5"/>
+    <circle cx="35" cy="20" r="8" fill="none" stroke="url(#bookStroke)" stroke-width="1" opacity="0.5"/>
+    <line x1="12" y1="40" x2="48" y2="40" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    <line x1="12" y1="50" x2="48" y2="50" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    <line x1="12" y1="60" x2="45" y2="60" stroke="url(#bookStroke)" stroke-width="0.5" opacity="0.4"/>
+    
+    <animateTransform attributeName="transform" type="translate"
+                      values="1600,600; 1595,605; 1605,595; 1600,600"
+                      dur="34s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.04;0.05;0.03;0.04" dur="34s" repeatCount="indefinite"/>
+  </g>
+  
+  <!-- Subtle particles (tiny dots) -->
+  <circle cx="600" cy="300" r="2" fill="#059669" opacity="0.05">
+    <animate attributeName="cy" values="300;100;300" dur="20s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.05;0" dur="20s" repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="1200" cy="800" r="2" fill="#10b981" opacity="0.05">
+    <animate attributeName="cy" values="800;600;800" dur="25s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.05;0" dur="25s" repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="800" cy="400" r="2" fill="#059669" opacity="0.05">
+    <animate attributeName="cy" values="400;200;400" dur="22s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.05;0" dur="22s" repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="1400" cy="300" r="2" fill="#10b981" opacity="0.05">
+    <animate attributeName="cy" values="300;150;300" dur="18s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.05;0" dur="18s" repeatCount="indefinite"/>
+  </circle>
+  
+  <circle cx="400" cy="700" r="2" fill="#059669" opacity="0.05">
+    <animate attributeName="cy" values="700;500;700" dur="24s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.05;0" dur="24s" repeatCount="indefinite"/>
+  </circle>
+</svg>

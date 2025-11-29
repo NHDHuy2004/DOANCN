@@ -1,0 +1,130 @@
+/* ===============================================
+   READING LIST BUTTON STYLES
+   Button ở Navbar để mở Reading List Panel
+   =============================================== */
+
+.reading-list-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 8px;
+  color: var(--text-primary, #111827);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.reading-list-btn:hover {
+  background: var(--bg-hover, #f3f4f6);
+  border-color: var(--primary-color, #3b82f6);
+  color: var(--primary-color, #3b82f6);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+.reading-list-btn:active {
+  transform: translateY(0);
+}
+
+/* Dark Mode */
+[data-theme="dark"] .reading-list-btn {
+  background: var(--bg-primary, #1a1a1a);
+  border-color: var(--border-color, #333333);
+  color: var(--text-primary, #f9fafb);
+}
+
+[data-theme="dark"] .reading-list-btn:hover {
+  background: var(--bg-hover, #2a2a2a);
+  border-color: var(--primary-color, #3b82f6);
+  color: var(--primary-color, #3b82f6);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Icon */
+.reading-list-btn i {
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.reading-list-btn:hover i {
+  transform: scale(1.1);
+}
+
+/* Text */
+.btn-text {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Badge - Số lượng sách */
+.reading-count-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 0 6px;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.5);
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 768px) {
+  .reading-list-btn {
+    padding: 0.5rem;
+    min-width: 40px;
+    justify-content: center;
+  }
+
+  .btn-text {
+    display: none; /* Hide text on mobile, keep icon only */
+  }
+
+  .reading-list-btn i {
+    margin: 0;
+  }
+
+  .reading-count-badge {
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    padding: 0 4px;
+  }
+}
+
+/* Accessibility */
+.reading-list-btn:focus {
+  outline: 2px solid var(--primary-color, #3b82f6);
+  outline-offset: 2px;
+}
+
+.reading-list-btn:focus:not(:focus-visible) {
+  outline: none;
+}
